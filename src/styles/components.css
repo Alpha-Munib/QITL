@@ -394,6 +394,10 @@ a.zq-iconbtn { text-decoration: none; }
 .zq-btn { border-radius: 8px; transition: background-color .15s, box-shadow .15s, transform .15s; }
 .zq-btn-primary { box-shadow: none; }
 .zq-btn-primary:active { box-shadow: var(--shadow-inset); }
+/* OUTSKILL: on the dark journey ground the primary action is Brass with dark ink (the home board), so mint stays
+   for the Quran evidence label and the relative-order line and is never also the call to action. */
+[data-theme="journey"] .zq-btn-primary { background: var(--brass); color: var(--on-brand); }
+[data-theme="journey"] .zq-btn-primary:hover { background: color-mix(in srgb, var(--brass) 86%, var(--ink)); }
 .zq-btn-secondary { border-color: transparent; box-shadow: var(--shadow-raised-sm); }
 .zq-btn-secondary:hover { background: var(--surface-sunken); }
 .zq-btn-secondary:active { box-shadow: var(--shadow-inset); }
