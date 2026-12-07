@@ -12,6 +12,8 @@ export const TOKENS = {
     "ink-inverse",
     "brand",
     "on-brand",
+    "action",
+    "on-action",
     "brass",
     "brass-ink",
     "sage",
