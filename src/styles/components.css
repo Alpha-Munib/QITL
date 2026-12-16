@@ -6,8 +6,8 @@
 
 /* Button */
 .zq-btn { font: 600 14px/20px var(--font-sans); min-height: var(--control-height); padding: 0 var(--space-4); border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); transition: background-color .15s; }
-.zq-btn-primary { background: var(--brand); color: var(--on-brand); }
-.zq-btn-primary:hover { background: color-mix(in srgb, var(--brand) 88%, var(--ink)); }
+.zq-btn-primary { background: var(--action); color: var(--on-action); border-color: var(--brass-ink); } /* Brass on Ivory is 2.6:1, so the edge is drawn in brass-ink (6:1) */
+.zq-btn-primary:hover { background: color-mix(in srgb, var(--action) 86%, var(--on-action)); }
 .zq-btn-secondary { background: var(--surface-raised); color: var(--ink); border-color: var(--border); }
 .zq-btn-secondary:hover { background: var(--sage-soft); }
 .zq-btn-quiet { background: transparent; color: var(--ink); }

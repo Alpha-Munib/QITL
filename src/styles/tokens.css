@@ -12,6 +12,8 @@
   --ink-inverse: #f7f3ea;
   --brand: #0c2927;
   --on-brand: #f7f3ea;
+  --action: #b8944d;
+  --on-action: #0b171b;
   --brass: #b8944d;
   --brass-ink: #7a5a1e;
   --sage: #a8beb2;
@@ -72,6 +74,8 @@
   --ink-inverse: #0b171b;
   --brand: #a8beb2;
   --on-brand: #0b171b;
+  --action: #c9a764;
+  --on-action: #0b171b;
   --brass: #c9a764;
   --brass-ink: #d4b26e;
   --sage: #3d5a4e;
@@ -133,6 +137,8 @@
   --ink-inverse: #061519;
   --brand: #6de2c0;
   --on-brand: #04140f;
+  --action: #e6c88d;
+  --on-action: #04140f;
   --brass: #e6c88d;
   --brass-ink: #e6c88d;
   --sage: #2a5a55;
@@ -195,6 +201,8 @@
     --ink-inverse: #0b171b;
     --brand: #a8beb2;
     --on-brand: #0b171b;
+    --action: #c9a764;
+    --on-action: #0b171b;
     --brass: #c9a764;
     --brass-ink: #d4b26e;
     --sage: #3d5a4e;

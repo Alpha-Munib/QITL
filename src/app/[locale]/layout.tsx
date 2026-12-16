@@ -31,7 +31,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover", // safe-area insets for the bottom navigation on notched phones
-  themeColor: "#eff2f9",
+  themeColor: "#f7f3ea", // Ivory: the light surface token (design/tokens/tokens.json)
 };
 
 export function generateStaticParams() {
