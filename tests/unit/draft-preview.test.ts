@@ -92,8 +92,8 @@ describe("the generated index", () => {
 
 describe("helpers", () => {
   test("claim markers become links to the claim of the same chapter", () => {
-    expect(linkClaimMarkers("He went [c2].", "the-dream")).toBe("He went [c2](#claim-the-dream-c2).");
-    expect(linkClaimMarkers("Two [c1][c3]. Three [c1, c2].", "x")).toBe("Two [c1](#claim-x-c1) [c3](#claim-x-c3). Three [c1](#claim-x-c1) [c2](#claim-x-c2).");
+    expect(linkClaimMarkers("He went [c2].", "the-dream")).toBe("He went [†](#claim-the-dream-c2).");
+    expect(linkClaimMarkers("Two [c1][c3]. Three [c1, c2].", "x")).toBe("Two [†](#claim-x-c1) [†](#claim-x-c3). Three [†](#claim-x-c1) [†](#claim-x-c2).");
     expect(claimDomId("a-b", "c4")).toBe("claim-a-b-c4");
     // every marker in every draft text points at a claim that exists in that chapter
     for (const s of DRAFT_INDEX.stories)

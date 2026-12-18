@@ -12,6 +12,10 @@ import { JourneyDial, type DialStop } from "@/components/journey/JourneyDial";
 import { ERA_TEXT } from "@/content/labels";
 import { redesignStrings } from "@/lib/i18n/modules/redesign";
 import { JourneyHeader } from "@/components/shell/SiteHeader";
+import { FiveDoors } from "@/components/shell/FiveDoors";
+import { ContinueReading } from "@/components/quran/ContinueReading";
+import { surahList } from "@/content/quran";
+import { draftPreviewStrings } from "@/lib/i18n/modules/draftPreview";
 import { DraftBadge } from "@/components/ui/evidence";
 import { Mark } from "@/components/shell/Logo";
 import { getDict } from "@/lib/i18n";
@@ -21,6 +25,20 @@ import { eraText } from "@/lib/i18n/modules/eras";
 import { homeStrings } from "@/lib/i18n/modules/home";
 import { uiStrings } from "@/lib/i18n/modules/ui";
 import { jsonForScript } from "@/lib/security/html";
+
+/** Experimental or not-yet-ready sections: reachable, but badged as previews below the five doors. */
+const PREVIEW_HREFS = new Set([
+  "/dreams",
+  "/shifa",
+  "/genealogy",
+  "/scriptures",
+  "/creation",
+  "/science",
+  "/community",
+  "/community/questions",
+  "/partners",
+  "/qiraat",
+]);
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -110,6 +128,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
+        <FiveDoors locale={locale} />
+        <div style={{ maxWidth: 1180, margin: "16px auto 0", padding: "0 16px" }}>
+          <ContinueReading
+            names={Object.fromEntries((surahList() ?? []).map((x) => [x.number, x.name]))}
+            locale={locale}
+            more={2}
+          />
+        </div>
+
         <section className="rd-homedial" aria-labelledby="dial-h">
           <div className="zq-sechead">
             <h2 id="dial-h">{rd.dial.heading}</h2>
@@ -192,6 +219,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                           <Link href={l.href} className="zq-index-link">
                             {l.label}
                           </Link>
+                          {PREVIEW_HREFS.has(l.href) ? (
+                            <span className="zq-soon" style={{ marginInlineStart: 8 }}>
+                              {draftPreviewStrings(locale).badge}
+                            </span>
+                          ) : null}
                           {l.note ? <p>{l.note}</p> : null}
                         </div>
                       </li>

@@ -8,8 +8,8 @@ test("bottom navigation: five labelled destinations, current page marked, hidden
   await page.goto("/timeline");
   const nav = page.getByRole("navigation", { name: "Primary" });
   await expect(nav).toBeVisible();
-  for (const name of ["Home", "Timeline", "Quran", "Explore", "Profile"]) await expect(nav.getByRole(name === "Explore" ? "button" : "link", { name })).toBeVisible();
-  await expect(nav.getByRole("link", { name: "Timeline" })).toHaveAttribute("aria-current", "page");
+  for (const name of ["Home", "Quran", "Hadith", "Stories", "Explore"]) await expect(nav.getByRole(name === "Explore" ? "button" : "link", { name })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Stories" })).toHaveAttribute("aria-current", "page");
   for (const el of await nav.locator(".qb-item").all()) {
     const b = (await el.boundingBox())!;
     expect(b.height).toBeGreaterThanOrEqual(44);

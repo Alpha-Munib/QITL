@@ -12,9 +12,60 @@ What works today, what is blocked and by what. "Working" means wired end to end 
 | Prophets index, timeline (relative-order track, brass break, CE/AH today), atlas place list by certainty, journey-based search with Arabic and transliteration normalisation | | unit, e2e, axe |
 | Global shell: header, search, mobile menu, theme toggle (light/dark/system), language toggle, breadcrumb, footer, skip link, 404, 500, offline page and service worker | | e2e, axe |
 | Arabic interface scaffold (`/ar/...`, RTL) | UI strings are a first draft pending a translator's review, and the UI says so | e2e |
-| Hadith catalogue (seven collections), information pages (about, methodology, review board, corrections, terms, privacy, accessibility, contact, guidelines) | Legal pages are marked drafts for counsel | axe |
+| Hadith catalogue (four evidence collections; browse-only Hadith Library below), information pages (about, methodology, review board, corrections, terms, privacy, accessibility, contact, guidelines) | Legal pages are marked drafts for counsel | axe |
 | SEO: metadata, Open Graph card, sitemap, robots, JSON-LD | | build |
 | Security headers and CSP | See `docs/engineering/threat-model.md` for the `'unsafe-inline'` follow-up | e2e |
+
+## Hadith Library and five-door UX (branch `feat/qitl-redesign-sunnah-library`, 2026-12-18)
+
+- **Sunnah.com API access:** requested in `sunnah-com/api` issue #4312; a maintainer confirmed on 2026-12-01 that an API
+  key was generated and emailed to the owner, and the issue was closed as completed. The key is not in this repository:
+  it must be added as `SUNNAH_API_KEY` through secure server settings (optional `SUNNAH_API_BASE`). The emailed terms —
+  exact attribution, caching, rate limits, permitted languages, translator licence — still have to be recorded in
+  `/admin/licences` and signed off (see `docs/LICENSING.md` and `docs/PERMISSION_REQUESTS.md`).
+- **Client:** `src/lib/sunnah/client.ts` is a server-only typed client for every Sunnah.com API v1 endpoint
+  (collections, books, chapters, book hadiths, hadith by reference, `/hadiths` filters, URN, bulk URNs, bulk refs,
+  random), with pagination, timeout, bounded transient retry and typed errors. The key never reaches the browser or
+  logs. Responses use `cache: "no-store"`: no persistent or bulk caching until the emailed terms allow it. The gated
+  importer (`src/lib/importers/hadith.ts`) is unchanged and remains the only route into QITL's own database.
+- **Library (browse) vs Evidence (reviewed):** `/hadith/library` browses every collection the API offers —
+  collection → books → chapters → narrations → reader, plus `/hadith/library/random` (daily/random) and URN reading —
+  labelled browse-only, with gradings exactly as the provider records them (named grader required; a collection is
+  never a grade), attribution and a canonical Sunnah.com link on every card. `/hadith` and
+  `/hadith/[collection]/[number]` remain the reviewed evidence catalogue: four collections only, individually graded
+  authentic narrations for evidence citations. Without `SUNNAH_API_KEY` every Library page shows the honest
+  not-configured / licence-pending state and no hadith text.
+- **Five doors:** home, the desktop section bar and the mobile menu now lead with Qur'an, Hadith, Stories & Timeline,
+  Learn, and Search & My Library, plus a continue-learning state on the home page. The mobile bottom bar is Home,
+  Quran, Hadith, Stories and Explore; every other section stays in Explore/More and the home index, grouped as before.
+- **Tests:** `tests/unit/sunnah-client.test.ts` (mock fetch: paths, `X-API-Key` header, pagination, bulk params,
+  retry, typed errors, missing key) and `tests/unit/hadith-library.test.tsx` (grading/attribution rendering,
+  not-configured state, five doors). Arabic/Urdu strings for the Library and doors are drafts needing translator
+  review, like the rest of the interface.
+
+- **Live mobile audit fixes (Appendix B/C, same branch):** journey dial no longer auto-plays (Play is explicit,
+  reduced-motion respected, any interaction pauses; duplicated era/date text removed; dial controls clear the fixed
+  bottom bar at phone width). Mobile chrome is opaque (bottom bar, Explore sheet with sticky visible Close, header
+  menu scrolls), and the EN/AR/UR switcher is reachable in the header menu and footer at phone width. Qur'an reader:
+  Study/Bookmark/Copy/Share render for every ayah (chunk-gated controls removed) and per-ayah related links collapse
+  into one "Related (n)" disclosure. Internal production notes and claim codes (c1/c2) are stripped from public draft
+  rendering (`stripInternalNotes`, dagger evidence links; `tests/unit/public-notes.test.ts`). The dead hadith
+  go-to-number form is replaced by working Hadith Library links. Asma/Community/search/timeline empty states use plain
+  visitor copy instead of deployment jargon. Home: five doors first, experimental sections badged "Draft preview" in
+  the index, continue-reading from existing Qur'an progress, search in the home header. Search: one primary filter
+  row with "More filters" collapsed, a labelled Apply button, and on-device recent searches. Timeline modes read
+  "Stories in order" / "All events"; loading is a compact status, not a logo splash. A persisted text-size setting
+  (standard/large/larger) sits in the footer; Qur'an Arabic keeps its own reader control.
+- **Logo Concept B "Q Timeline" integrated (chosen by Mohammed 2026-12-18):** SVG lockups/marks in `brand/source/`,
+  `scripts/build-brand.mjs` regenerated `public/brand/*` (SVG + PNG + WebP), app icons (192/512, favicon, apple-icon)
+  and the OG card; header/footer/loading use the SVG mark with light/dark variants and alt "QITL — Quran in
+  Timeline". The uploaded 3.5 MB MP4 is not shipped (audit B8: no splash). The previous logo source stays in
+  `brand/source/qitl-logo.webp` for history. Note: the artwork's tagline reads "Quran in Timeline" while the site
+  tagline (`src/lib/brand.ts`) still reads "Quranic & Islamic TimeLine" — renaming is Mohammed's call.
+- **Deferred, with reasons:** dark theme — dark tokens exist in `design/tokens`, but the layout pins the light theme
+  and the home journey theme, so restoring it needs a full visual/axe sweep in both themes rather than a toggle flip.
+  Daily ayah, share cards, reading plans and offline
+  hadith — later phases (licence/terms dependent).
 
 ## Storytelling system (new)
 
@@ -59,7 +110,7 @@ Code, API routes, database schema, RLS and triggers are complete and tested agai
 | Quran Arabic in the reader, verse cards, compare page, Basmala in the hero | Tanzil import not yet run (needs the owner to accept its terms) | "Arabic not loaded — waiting for the verified Quran source" |
 | Quran translations, translation compare | No translation licence cleared | "Translation unavailable — licence pending" |
 | Tafsir | No licence cleared | Empty state |
-| Hadith text, translations and gradings | No licensed edition imported | "Not published on QITL yet" |
+| Hadith evidence text, translations and gradings | No licensed edition imported into QITL's database | "Not published on QITL yet" (browse-only Library reads live from Sunnah.com once `SUNNAH_API_KEY` is configured) |
 | Journey summaries for Yusuf's story movements | Wording still being drafted (`summary_status` in the JSON) | "Summary being drafted — read the ayat below" |
 | Family links on prophet pages and the genealogy explorer | No reviewed relationship claims yet | Empty state with a link to the explorer |
 
@@ -85,7 +136,7 @@ Code, API routes, database schema, RLS and triggers are complete and tested agai
 ## Upcoming (not built)
 
 - Email digest sender (preferences, tokens and notification queue exist).
-- Hadith and other source import adapters (Quran importer exists).
+- Other source import adapters (Quran and gated hadith importers exist; the Hadith Library read client is built, above).
 - Analytics (privacy-safe events are specified in `docs/design/screen-specifications.md`; nothing is collected).
 - Nonce-based CSP; edge rate limiting; upload malware scanning.
 - Visual regression baselines against `design/prototype/home.html` (screenshots of the app are in `docs/design/screenshots/`).
@@ -142,7 +193,7 @@ Migrations 1150–1600 are applied to Supabase and covered by `tests/db/producti
 | Blocker | Needed for |
 |---|---|
 | Choose the Quran text source (King Fahd Complex developer resources, or Tanzil) and accept its terms; Tanzil allows verbatim copies with attribution and no changes | Every Arabic verse, word-by-word, interpretation |
-| Licences for each Quran translation (English, Urdu), tafsir (incl. Tafsir Muqatil ibn Sulayman: edition and rights unknown), Quranic Arabic Corpus (GPL: confirm its terms suit the site), sunnah.com API key and terms | Comparison UI, word-by-word, hadith, commentary |
+| Licences for each Quran translation (English, Urdu), tafsir (incl. Tafsir Muqatil ibn Sulayman: edition and rights unknown), Quranic Arabic Corpus (GPL: confirm its terms suit the site), sunnah.com emailed terms recorded and signed off (key issued 2026-12-01, issue #4312; attribution, caching, rate limits, languages) and `SUNNAH_API_KEY` set in secure server settings | Hadith Library going live, comparison UI, word-by-word, commentary |
 | A TTS provider with a documented commercial-use agreement, and licensed ambience recordings | Narration and Listen / Immersive modes |
 | Lara API credentials for production | Translation workflow |
 | Qualified scholarly reviewers, translation reviewers and verified muftis | Every publish step; no religious content can go live without them |

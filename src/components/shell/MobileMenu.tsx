@@ -7,6 +7,8 @@ import type { NavLink } from "./SiteHeader";
 import { uiStrings } from "@/lib/i18n/modules/ui";
 import { useLocale } from "@/lib/i18n/useLocale";
 import { groupLinks } from "@/lib/nav-groups";
+import { getDict, resolveLocale } from "@/lib/i18n";
+import { LangToggle } from "./toggles";
 import "@/styles/nav-groups.css";
 
 /**
@@ -42,6 +44,9 @@ export function MobileMenu({ links, label, variant = "mobile" }: { links: NavLin
         <span className="zq-hide-sm">{label}</span>
       </button>
       <nav id={listId} className="zq-mmenu-list" hidden={!open} aria-label={t.allSections}>
+        <div style={{ padding: "4px 8px 10px" }}>
+          <LangToggle locale={resolveLocale(locale)} labels={getDict(locale).t.lang} variant="sheet" />
+        </div>
         {blocks.map((b) => (
           <Fragment key={b.id ?? "rest"}>
             {b.label ? <p className="zq-mmenu-group">{b.label}</p> : null}

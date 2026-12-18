@@ -227,27 +227,24 @@ describe("components", () => {
     return render(<AyahReader surah={2} surahName="Al-Baqara" verses={verses} links={{ 3: [{ id: "adam", name: "Adam" }] }} markers={{ 1: { page: 2 }, 26: { hizb: { hizb: 1, quarter: 2 } } }} attribution="ATTRIBUTION-LINE" />);
   };
 
-  test("every ayah has its anchor; only the first chunk mounts bookmarks until the others come near", async () => {
+  test("every ayah has its anchor and its controls, however far through the surah", async () => {
     await reader();
     for (const a of [1, 20, 21, 45]) expect(document.getElementById(`ayah-${a}`)).not.toBeNull();
-    expect(screen.getAllByRole("button", { name: "Bookmark live" })).toHaveLength(20);
-    // A far ayah keeps its Arabic, anchor and citation, without the controls until its chunk comes near.
+    // Study/Bookmark/Copy never vanish after the first chunk (live audit B5).
+    expect(screen.getAllByRole("button", { name: "Bookmark live" })).toHaveLength(45);
     const far = document.getElementById("ayah-30")!;
-    expect(far).toHaveAttribute("data-light");
     expect(within(far).getByText("FIXTURE-AR-30")).toBeInTheDocument();
     expect(within(far).getByRole("link", { name: "Q 2:30" })).toHaveAttribute("href", "#ayah-30");
-    expect(within(far).queryByRole("button")).toBeNull();
-    const el21 = document.getElementById("ayah-21")!;
-    const io = IO.instances.find((x) => x.observed.includes(el21))!;
-    act(() => io.fire(el21));
-    expect(screen.getAllByRole("button", { name: "Bookmark live" })).toHaveLength(40);
-    expect(far).not.toHaveAttribute("data-light");
     expect(within(far).getByRole("button", { name: /Copy ayah/ })).toBeInTheDocument();
-    // Focus inside a far chunk mounts it too (keyboard path).
-    act(() => {
-      screen.getByRole("link", { name: "Q 2:45" }).focus();
-    });
-    expect(screen.getAllByRole("button", { name: "Bookmark live" })).toHaveLength(45);
+    expect(within(far).getByRole("button", { name: /Study/ })).toBeInTheDocument();
+  });
+
+  test("related links collapse into one Related affordance per ayah", async () => {
+    await reader();
+    const ayah3 = document.getElementById("ayah-3")!;
+    const summary = within(ayah3).getByText("Related (1)");
+    expect(summary.tagName).toBe("SUMMARY");
+    expect(summary.closest("details")?.open).toBe(false);
   });
 
   test("reading divisions show as labelled markers", async () => {

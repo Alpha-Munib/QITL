@@ -8,14 +8,13 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { resolveLocale, stripLocale } from "@/lib/i18n";
 import { LangToggle, type LangLabels } from "./toggles";
 import { uiStrings } from "@/lib/i18n/modules/ui";
-import { useSession } from "@/components/account/useSession";
 
 export interface BottomNavLabels {
   home: string;
-  timeline: string;
   quran: string;
+  hadith: string;
+  stories: string;
   explore: string;
-  profile: string;
   close: string;
   exploreTitle: string;
   soon: string;
@@ -40,7 +39,7 @@ const ICONS = {
       <path d="M10 20v-5h4v5" />
     </I>
   ),
-  timeline: (
+  stories: (
     <I>
       <path d="M7 3v18" />
       <circle cx="7" cy="7" r="2" />
@@ -60,22 +59,22 @@ const ICONS = {
       <path d="M15.5 8.5l-2 5-5 2 2-5z" />
     </I>
   ),
-  profile: (
+  hadith: (
     <I>
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 21c1-4 4.5-6 8-6s7 2 8 6" />
+      <path d="M5 3h14v18H5z" />
+      <path d="M9 8h6M9 12h6M9 16h4" />
     </I>
   ),
 };
 
 /**
- * Mobile and tablet navigation (below 1024px): five destinations with visible labels, fixed to the bottom and padded
+ * Mobile and tablet navigation (below 1024px): Home plus the first doors (Qur'an, Hadith, Stories & Timeline) and
+ * Explore for everything else, with visible labels, fixed to the bottom and padded
  * for the device's safe area. The page reserves the same height (body padding in pages.css) so nothing is hidden.
  * Explore opens a bottom sheet (a modal dialog: focus moves in, Esc and the backdrop close it, focus returns).
  */
 export function BottomNav({ labels, explore, locale, langLabels }: { labels: BottomNavLabels; explore: ExploreItem[]; locale?: string; langLabels?: LangLabels }) {
   const path = stripLocale(usePathname() ?? "/");
-  const session = useSession();
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
@@ -114,13 +113,13 @@ export function BottomNav({ labels, explore, locale, langLabels }: { labels: Bot
     btn.current?.focus();
   }
 
-  const profileHref = session.status === "signed_in" ? "/account" : `/sign-in?returnTo=${encodeURIComponent(path)}`;
   const is = (p: string) => (p === "/" ? path === "/" : path === p || path.startsWith(`${p}/`));
   const exploreActive = !open && explore.some((e) => e.href && is(e.href));
   const items = [
     { key: "home", href: "/", label: labels.home, active: is("/") },
-    { key: "timeline", href: "/timeline", label: labels.timeline, active: is("/timeline") },
     { key: "quran", href: "/quran", label: labels.quran, active: is("/quran") },
+    { key: "hadith", href: "/hadith", label: labels.hadith, active: is("/hadith") },
+    { key: "stories", href: "/timeline", label: labels.stories, active: is("/timeline") || is("/stories") || is("/prophets") },
   ] as const;
 
   return (
@@ -136,10 +135,6 @@ export function BottomNav({ labels, explore, locale, langLabels }: { labels: Bot
           {ICONS.explore}
           <span>{labels.explore}</span>
         </button>
-        <Link href={profileHref} prefetch={false} className="qb-item" aria-current={is("/account") || is("/sign-in") ? "page" : undefined}>
-          {ICONS.profile}
-          <span>{labels.profile}</span>
-        </Link>
       </nav>
       {open ? (
         <div className="qb-backdrop" onClick={(e) => e.target === e.currentTarget && close()}>

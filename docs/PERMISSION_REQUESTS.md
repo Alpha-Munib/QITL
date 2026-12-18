@@ -1,6 +1,7 @@
 # Permission requests (drafts for the owner to send)
 
-Nothing here has been sent. Reply-to address for both requests (set 2026-11-02 by the owner): Altaf.afridi@gmail.com. Fill the bracketed parts, send from the owner's own address, and record each reply in `/admin/licences`
+The King Fahd Complex draft below has not been sent. The sunnah.com request was instead made through GitHub and
+answered: see the status note in section 2. Reply-to address for both requests (set 2026-11-02 by the owner): Altaf.afridi@gmail.com. Fill the bracketed parts, send from the owner's own address, and record each reply in `/admin/licences`
 (status, wording of the credit, date, who agreed). Until a written reply exists the source stays PERMISSION_REQUIRED and the site shows none of its text or audio.
 
 ## 1. King Fahd Complex for the Printing of the Holy Quran (other riwayat texts, audio hosting)
@@ -27,6 +28,13 @@ Jazakum Allahu khayran,
 Reply to: Altaf.afridi@gmail.com
 
 ## 2. sunnah.com (hadith text and API)
+
+**Status (2026-12-18): answered.** Access was requested in `sunnah-com/api` issue #4312 ("Request for API access:
+QITL"); on 2026-12-01 a maintainer confirmed an API key had been generated and emailed to the owner, and closed the
+issue as completed. The draft below is kept for the record. What remains is to read the terms in that email —
+attribution wording, caching, rate limits, permitted languages, translators' licence — record them in
+`/admin/licences`, and only then sign the source off. Until then the Hadith Library shows its licence-pending state
+whenever no key is configured, and never bulk-stores provider data.
 
 Subject: Request for API access and terms of use for hadith text (QITL)
 

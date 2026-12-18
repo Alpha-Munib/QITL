@@ -8,6 +8,7 @@ import { COLLECTIONS, collectionById } from "@/lib/data/hadith";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { englishContent } from "@/lib/i18n/locales";
 import { hadithStrings } from "@/lib/i18n/modules/hadith";
+import { hadithLibraryStrings } from "@/lib/i18n/modules/hadithLibrary";
 
 export async function generateMetadata({ params }: { params: Promise<{ collection: string }> }): Promise<Metadata> {
   const c = collectionById((await params).collection);
@@ -17,12 +18,12 @@ export function generateStaticParams() {
   return COLLECTIONS.map((c) => ({ collection: c.id }));
 }
 
-export default async function CollectionPage({ params, searchParams }: { params: Promise<{ locale: string; collection: string }>; searchParams: Promise<{ n?: string }> }) {
+export default async function CollectionPage({ params }: { params: Promise<{ locale: string; collection: string }> }) {
   const { locale, collection } = await params;
-  const { n } = await searchParams;
   const c = collectionById(collection);
   if (!c) notFound();
   const t = hadithStrings(locale);
+  const lib = hadithLibraryStrings(locale);
   const en = englishContent(locale);
   const sb = await getServerSupabase();
   const entries = sb
@@ -44,20 +45,17 @@ export default async function CollectionPage({ params, searchParams }: { params:
       lead={<span {...en}>{c.note}</span>}
     >
       <div className="zq-pagebody">
-        <form action={`/hadith/${c.id}`} method="get" className="zq-form" role="search" aria-label={t.goTo(c.name)}>
-          <div className="zq-field">
-            <label htmlFor="hn">{t.goToLabel}</label>
-            <input id="hn" name="n" className="zq-input" inputMode="numeric" pattern="[0-9]+[a-z]?" defaultValue={n} dir="ltr" />
-            <span className="zq-help">{t.goToHelp}</span>
-          </div>
-        </form>
-        {n && /^[0-9]+[a-z]?$/.test(n) ? (
-          <p>
-            <Link href={`/hadith/${c.id}/${n}`}>
-              {t.open(c.name, n)}
-            </Link>
+        <section className="pp-card" aria-labelledby="library-link-h">
+          <h3 id="library-link-h">{lib.libraryTitle}</h3>
+          <p className="zq-meta" style={{ margin: 0 }}>
+            {lib.browseOnlyNote}
           </p>
-        ) : null}
+          <p style={{ margin: 0 }}>
+            <Link href={`/hadith/library/${c.id}`}>{lib.openLibrary}</Link>
+            {" · "}
+            <Link href="/hadith/library/random">{lib.dailyOpen}</Link>
+          </p>
+        </section>
         {entries?.length ? (
           <ul className="zq-surahs">
             {entries.map((e: { canonical_number: string; numbering_system: string }) => (

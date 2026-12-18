@@ -5,7 +5,7 @@
 import { moduleStrings, type DeepPartial } from "./index";
 
 const en = {
-  view: { label: "Timeline view", journey: "The Journey (guided)", complete: "The Complete Timeline" },
+  view: { label: "Timeline view", journey: "Stories in order", complete: "All events" },
   draft: "Draft translation: awaiting a qualified translator.",
   complete: {
     title: "The Complete Timeline",
@@ -16,7 +16,7 @@ const en = {
     count: "{n} items shown",
     countOne: "1 item shown",
     noneShown: "No track is selected. Turn a track on to see its items.",
-    notConnected: "The atlas is not connected to its database on this deployment yet.",
+    notConnected: "The complete event list is coming soon, once each item has been reviewed.",
     loadError: "The atlas could not be loaded. Please try again later.",
   },
   filters: {
@@ -100,7 +100,7 @@ const en = {
 export type TimelineStrings = typeof en;
 
 const ar: DeepPartial<TimelineStrings> = {
-  view: { label: "عرض الخط الزمني", journey: "الرحلة (موجَّهة)", complete: "الخط الزمني الكامل" },
+  view: { label: "عرض الخط الزمني", journey: "القصص بالترتيب", complete: "كل الأحداث" },
   draft: "ترجمة أولية بانتظار مترجم مؤهل.",
   complete: {
     title: "الخط الزمني الكامل",
@@ -160,7 +160,7 @@ const ar: DeepPartial<TimelineStrings> = {
 };
 
 const ur: DeepPartial<TimelineStrings> = {
-  view: { label: "ٹائم لائن کا منظر", journey: "سفر (رہنمائی کے ساتھ)", complete: "مکمل ٹائم لائن" },
+  view: { label: "ٹائم لائن کا منظر", journey: "کہانیاں ترتیب سے", complete: "تمام واقعات" },
   draft: "ابتدائی ترجمہ، مستند مترجم کا منتظر۔",
   complete: {
     title: "مکمل ٹائم لائن",
