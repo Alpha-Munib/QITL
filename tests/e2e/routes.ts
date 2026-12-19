@@ -37,6 +37,8 @@ export const ROUTES = [
   "/quran/18",
   "/hadith",
   "/hadith/bukhari",
+  "/hadith/library",
+  "/hadith/library/random",
   "/atlas",
   "/genealogy",
   "/genealogy?view=lineage",

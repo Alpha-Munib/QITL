@@ -32,7 +32,8 @@ const fmt = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+
 
 /**
  * The home journey dial: every stop is a tick on a ring, a hand sweeps to the current one, and the centre names it.
- * Auto-plays (never under prefers-reduced-motion) and pauses while the pointer or focus is inside. Search jumps to a stop.
+ * Never auto-plays: motion starts only when the reader presses Play (and never under prefers-reduced-motion), and
+ * any interaction — ring, range, Previous/Next, search, pointer or focus inside — pauses it. Search jumps to a stop.
  * The ticks are decorative; a click on the ring picks the nearest stop for pointer users, and a labelled range input, Previous and Next serve the keyboard.
  */
 export function JourneyDial({ stops, s, href }: { stops: DialStop[]; s: DialStrings; href: string }) {
@@ -53,9 +54,6 @@ export function JourneyDial({ stops, s, href }: { stops: DialStop[]; s: DialStri
     setAcc((a) => a + (d * 360) / n);
     setI(to);
   };
-  useEffect(() => {
-    if (!prefersReducedMotion()) setAuto(true);
-  }, []);
   useEffect(() => {
     if (!auto || hold) return;
     const t = window.setInterval(() => go((cur.current + 1) % n), 2600);
@@ -106,7 +104,7 @@ export function JourneyDial({ stops, s, href }: { stops: DialStop[]; s: DialStri
           <span className="rd-cert" data-cert={stop.certainty}>
             {stop.certaintyLabel}
           </span>
-          <span className="rd-dial-date">{stop.dateLabel}</span>
+          {stop.dateLabel && stop.dateLabel !== stop.eraLabel ? <span className="rd-dial-date">{stop.dateLabel}</span> : null}
         </div>
       </div>
       <p className="zq-meta" aria-hidden="true">
@@ -117,7 +115,7 @@ export function JourneyDial({ stops, s, href }: { stops: DialStop[]; s: DialStri
         <button type="button" className="zq-btn zq-btn-secondary" onClick={() => { go((i + n - 1) % n); setAuto(false); }}>
           {s.prev}
         </button>
-        <button type="button" className="zq-btn zq-btn-secondary" aria-pressed={auto} onClick={() => setAuto((a) => !a)}>
+        <button type="button" className="zq-btn zq-btn-secondary" aria-pressed={auto} onClick={() => setAuto((a) => !a && !prefersReducedMotion())}>
           {auto ? s.pause : s.play}
         </button>
         <button type="button" className="zq-btn zq-btn-secondary" onClick={() => { go((i + 1) % n); setAuto(false); }}>
@@ -128,7 +126,7 @@ export function JourneyDial({ stops, s, href }: { stops: DialStop[]; s: DialStri
         <label htmlFor="rd-dial-q" className="rd-eyebrow">
           {s.searchLabel}
         </label>
-        <input id="rd-dial-q" className="zq-input" type="search" autoComplete="off" value={q} placeholder={s.searchPlaceholder} onChange={(e) => setQ(e.target.value)} />
+        <input id="rd-dial-q" className="zq-input" type="search" autoComplete="off" value={q} placeholder={s.searchPlaceholder} onChange={(e) => { setQ(e.target.value); setAuto(false); }} />
         {q.trim() ? (
           <div role="group" aria-label={s.results} className="rd-chips">
             {results.length ? (

@@ -17,7 +17,7 @@ const en = {
     of: "of",
     inList: "in this list",
     draft: "AI draft",
-    draftBanner: "Draft list shown because the database is not connected. The Names, their order and their meanings are an AI draft awaiting scholarly review. The dial counts only what it shows and does not claim the Names are limited to a number.",
+    draftBanner: "Draft list, pending scholarly review. The Names, their order and their meanings are an AI draft awaiting scholarly review. The dial counts only what it shows and does not claim the Names are limited to a number.",
     heading: "The Names, one by one",
   },
   dial: {
@@ -94,7 +94,7 @@ export const redesignStrings = (locale: string) =>
         of: "من",
         inList: "في هذه القائمة",
         draft: "مسوَّدة آلية",
-        draftBanner: "قائمة مسوَّدة تظهر لأن قاعدة البيانات غير متصلة. الأسماء وترتيبها ومعانيها مسوَّدة آلية بانتظار المراجعة العلمية. القرص يعدّ ما يعرضه فقط ولا يزعم أن الأسماء محصورة بعدد.",
+        draftBanner: "قائمة مسوَّدة بانتظار المراجعة العلمية. الأسماء وترتيبها ومعانيها مسوَّدة آلية بانتظار المراجعة العلمية. القرص يعدّ ما يعرضه فقط ولا يزعم أن الأسماء محصورة بعدد.",
         heading: "الأسماء واحدًا واحدًا",
       },
       dial: {
@@ -167,7 +167,7 @@ export const redesignStrings = (locale: string) =>
         of: "از",
         inList: "اس فہرست میں",
         draft: "مشینی مسودہ",
-        draftBanner: "مسودہ فہرست اس لیے دکھائی گئی ہے کہ ڈیٹا بیس جڑا نہیں۔ نام، ان کی ترتیب اور معانی مشینی مسودہ ہیں جو علمی نظرثانی کے منتظر ہیں۔ ڈائل صرف وہی گنتا ہے جو دکھاتا ہے اور یہ دعویٰ نہیں کرتا کہ نام کسی عدد میں محدود ہیں۔",
+        draftBanner: "مسودہ فہرست، علمی نظرثانی کی منتظر۔ نام، ان کی ترتیب اور معانی مشینی مسودہ ہیں جو علمی نظرثانی کے منتظر ہیں۔ ڈائل صرف وہی گنتا ہے جو دکھاتا ہے اور یہ دعویٰ نہیں کرتا کہ نام کسی عدد میں محدود ہیں۔",
         heading: "نام، ایک ایک کر کے",
       },
       dial: {

@@ -159,3 +159,9 @@ html { scroll-snap-type: y proximity; }
    they are revealed on scroll. A fade-out in progress also reads as low contrast to automated checks. */
 .zq-rv { transition: none; }
 .zq-rv.zq-in { transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+
+/* The fixed bottom bar must never cover the dial controls at phone width. */
+@media (max-width: 1023px) {
+  .rd-homedial { padding-bottom: calc(40px + var(--bottom-nav-h, 64px)); }
+  .rd-dial-wrap .rd-row, .rd-dial-wrap .rd-search { scroll-margin-bottom: calc(var(--bottom-nav-h, 64px) + 24px); }
+}
