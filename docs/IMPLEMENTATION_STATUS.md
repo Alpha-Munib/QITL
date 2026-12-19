@@ -58,10 +58,9 @@ What works today, what is blocked and by what. "Working" means wired end to end 
   (standard/large/larger) sits in the footer; Qur'an Arabic keeps its own reader control.
 - **Logo Concept B "Q Timeline" integrated (chosen by Mohammed 2026-12-18):** SVG lockups/marks in `brand/source/`,
   `scripts/build-brand.mjs` regenerated `public/brand/*` (SVG + PNG + WebP), app icons (192/512, favicon, apple-icon)
-  and the OG card; header/footer/loading use the SVG mark with light/dark variants and alt "QITL — Quran in
-  Timeline". The uploaded 3.5 MB MP4 is not shipped (audit B8: no splash). The previous logo source stays in
-  `brand/source/qitl-logo.webp` for history. Note: the artwork's tagline reads "Quran in Timeline" while the site
-  tagline (`src/lib/brand.ts`) still reads "Quranic & Islamic TimeLine" — renaming is Mohammed's call.
+  and the OG card; header/footer/loading use the SVG mark with light/dark variants and alt "QITL — Quranic & Islamic TimeLine". The uploaded 3.5 MB MP4 is not shipped (audit B8: no splash). The previous logo source stays in
+  `brand/source/qitl-logo.webp` for history. Mohammed decided on 2026-12-18 to keep the site tagline "Quranic & Islamic TimeLine"
+  (`src/lib/brand.ts`); the Concept B artwork's "Quran in Timeline" wording is not used in site text or alt text.
 - **Deferred, with reasons:** dark theme — dark tokens exist in `design/tokens`, but the layout pins the light theme
   and the home journey theme, so restoring it needs a full visual/axe sweep in both themes rather than a toggle flip.
   Daily ayah, share cards, reading plans and offline

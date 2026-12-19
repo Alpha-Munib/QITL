@@ -1,7 +1,7 @@
 import { BRAND_TAGLINE } from "@/lib/brand";
 
 /** Accessible name of the Concept B lockup, matching the artwork's own title. */
-export const LOGO_ALT = "QITL — Quran in Timeline";
+export const LOGO_ALT = "QITL — Quranic & Islamic TimeLine";
 
 /**
  * The QITL lockup: the Concept B "Q Timeline" mark (SVG, from brand/source via scripts/build-brand.mjs) beside a
