@@ -83,7 +83,11 @@ describe("the generated index", () => {
     const keys = new Set<string>();
     const walk = (v: unknown): void => {
       if (Array.isArray(v)) v.forEach(walk);
-      else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) (k.includes(":") || keys.add(k), walk(x));
+      else if (v && typeof v === "object")
+        for (const [k, x] of Object.entries(v)) {
+          if (!k.includes(":")) keys.add(k);
+          walk(x);
+        }
     };
     walk(JSON.parse(readFileSync(join(root, "src", "generated", "story-drafts.json"), "utf8")));
     for (const k of ["notes", "status", "event_slug", "evidence", "subject"]) expect(keys.has(k)).toBe(false);

@@ -3,5 +3,6 @@ const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
 const config = [
   { ignores: ["design/reference/**", "design/prototype/**", ".next/**", "node_modules/**", "playwright-report/**", "src/styles/tokens.generated.ts", "next-env.d.ts", "public/sw.js"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  { rules: { "@typescript-eslint/no-unused-vars": ["warn", { ignoreRestSiblings: true }] } },
 ];
 export default config;

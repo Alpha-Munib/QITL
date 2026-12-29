@@ -11,7 +11,7 @@ const FIXTURE = "[TEST FIXTURE — placeholder, not Quran or hadith text]";
 const LABEL = "Suggested personal wording — not a quoted Quranic verse or Prophetic dua";
 
 let db: Db;
-let editor: string, editor2: string, scholar: string, both: string, admin: string, plain: string, other: string;
+let editor: string, scholar: string, both: string, admin: string, plain: string, other: string;
 let methodology: string, srcId: string;
 let hBukhari: string, hBukhariGrade: string, hAbuDawud: string, hAbuDawudGrade: string, hTirmidhiHasan: string, hTirmidhiHasanGrade: string, hTirmidhiSahih: string, hTirmidhiSahihGrade: string;
 let n = 0;
@@ -47,7 +47,7 @@ async function publishedName(extra: Record<string, unknown> = {}): Promise<strin
 beforeAll(async () => {
   db = await createDb({ supabaseDefaults: true });
   editor = await db.createUser("editor@test.local", ["editor"]);
-  editor2 = await db.createUser("editor2@test.local", ["editor"]);
+  await db.createUser("editor2@test.local", ["editor"]);
   scholar = await db.createUser("scholar@test.local", ["scholarly_reviewer"]);
   both = await db.createUser("both@test.local", ["editor", "scholarly_reviewer"]);
   admin = await db.createUser("admin@test.local", ["admin"]);

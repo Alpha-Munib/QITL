@@ -146,7 +146,7 @@ export function ReviewQueue({ canReview, canEdit, canReviewDating = false }: { c
     out.push(...(await loadQiraatReviewables(c)));
     out.push(...(await loadEventUniverseReviewables(c)));
     setItems(out);
-  }, []);
+  }, [t]);
   useEffect(() => {
     void load();
   }, [load]);
@@ -472,7 +472,7 @@ export function ModerationQueue() {
     } catch (e) {
       setMsg(errMsg(locale, t.failedPrefix, (e as Error).message, t.notConfigured));
     }
-  }, []);
+  }, [locale, t.failedPrefix, t.notConfigured]);
   useEffect(() => {
     void load();
   }, [load]);
@@ -525,7 +525,7 @@ export function CorrectionsQueue() {
     } catch (e) {
       setMsg(errMsg(locale, t.failedPrefix, (e as Error).message, t.notConfigured));
     }
-  }, []);
+  }, [locale, t.failedPrefix, t.notConfigured]);
   useEffect(() => {
     void load();
   }, [load]);
