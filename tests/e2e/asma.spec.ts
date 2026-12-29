@@ -31,7 +31,7 @@ test("/asma: dashboard cards, the recognition note and the not-connected state",
   await expect(page.getByTestId("recognition-note")).toContainText("does not say which transmitted enumeration is authentic");
   await expect(page.getByTestId("recognition-note")).toContainText("does not say the Names are limited to any number");
   await expect(page.getByTestId("asma-cards").getByRole("link")).toHaveCount(5);
-  await expect(page.getByTestId("empty-state")).toContainText("not connected");
+  await expect(page.getByTestId("empty-state")).toContainText("coming soon");
   await expect(page.getByTestId("names-grid")).toHaveCount(0);
   await expect(page.getByTestId("ai-draft-banner")).toHaveCount(0); // nothing AI-written is shown, so nothing is labelled
   expect(problems).toEqual([]);
@@ -39,10 +39,10 @@ test("/asma: dashboard cards, the recognition note and the not-connected state",
 
 test("/asma/<name> and its explorer: not connected, no 404 and no invented figures", async ({ page }) => {
   await page.goto("/asma/al-ghafur");
-  await expect(page.getByTestId("empty-state")).toContainText("not connected");
+  await expect(page.getByTestId("empty-state")).toContainText("coming soon");
   await expect(page.locator("body")).not.toContainText(/\b\d{2,} occurrences\b/);
   await page.goto("/asma/al-ghafur/occurrences?measure=C");
-  await expect(page.getByTestId("empty-state")).toContainText("not connected");
+  await expect(page.getByTestId("empty-state")).toContainText("coming soon");
   expect((await page.goto("/asma/Bad%20Slug"))!.status()).toBe(404);
 });
 
