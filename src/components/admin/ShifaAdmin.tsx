@@ -47,8 +47,8 @@ export function ShifaAdmin({ canEdit, canReligious, canClinical }: { canEdit: bo
   const sh = useMemo(() => adminShifaStrings(locale), [locale]);
   const sf = useMemo(() => shifaStrings(locale), [locale]);
   const statusWord = (s: string) => (uiStrings(locale).status as Record<string, string>)[s] ?? s.replace("_", " ");
-  const sectionName = (s: string) => (sf.sections as Record<string, { title: string }>)[s]?.title ?? s.replace(/_/g, " ");
-  const noteKind = (k: string) => (sf.safety.noteKinds as Record<string, string>)[k] ?? k.replace(/_/g, " ");
+  const sectionName = useCallback((s: string) => (sf.sections as Record<string, { title: string }>)[s]?.title ?? s.replace(/_/g, " "), [sf]);
+  const noteKind = useCallback((k: string) => (sf.safety.noteKinds as Record<string, string>)[k] ?? k.replace(/_/g, " "), [sf]);
   const reviewText = (required: boolean, r?: ReviewState): string => {
     if (!required) return sh.notRequired;
     if (!r) return sh.pending;
@@ -102,7 +102,7 @@ export function ShifaAdmin({ canEdit, canReligious, canClinical }: { canEdit: bo
     for (const l of (links.data ?? []) as unknown as Array<{ id: string; status: EditorialState; version: number; target_kind: string; shifa_topics: { title_en: string } | null }>)
       out.push({ type: "shifa_link", id: l.id, status: l.status, version: l.version, label: `${l.shifa_topics?.title_en ?? sh.topicWord} → ${sh.targetKinds[l.target_kind] ?? l.target_kind.replace(/_/g, " ")}`, detail: sh.linkDetail, pathways: ["religious"], reviews: reviewsFor("shifa_link", l.id, l.version) });
     setItems(out);
-  }, [sh, sf]);
+  }, [sh, sf, noteKind, sectionName]);
   useEffect(() => {
     void load();
   }, [load]);
@@ -252,7 +252,7 @@ function Editor({ onSaved }: { onSaved: (text: string) => void }) {
       setPeople(((p.data ?? []) as Array<{ id: string; name_en: string }>).map((x) => ({ id: x.id, label: x.name_en })));
       setGuidance(((g.data ?? []) as Array<{ id: string; title_en: string }>).map((x) => ({ id: x.id, label: x.title_en })));
     })();
-  }, []);
+  }, [sh.topicWord]);
 
   const f = (id: string, label: string, extra?: React.InputHTMLAttributes<HTMLInputElement>, help?: string) => (
     <div className="zq-field">

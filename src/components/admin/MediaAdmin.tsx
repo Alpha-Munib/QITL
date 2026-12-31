@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useLocale } from "@/lib/i18n/useLocale";
-import { englishContent } from "@/lib/i18n/locales";
 import { adminMediaStrings } from "@/lib/i18n/modules/adminMedia";
 import { AdminFeedback as Feedback, ServerText, errMsg, type AdminMsg } from "./feedback";
 import { MEDIA_CATEGORIES, NON_FIGURATIVE_ITEMS, VIDEO_CONFIRMATION, type MediaMetadata } from "@/lib/media/validate";

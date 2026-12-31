@@ -11,6 +11,7 @@ import { quranSource } from "@/lib/search-sources";
 import type { TrackId } from "@/lib/events/tracks";
 import type { Facet, SearchHit, SearchKind } from "@/lib/search";
 import "@/styles/search.css";
+import { RecentSearches } from "@/components/search/RecentSearches";
 
 export const metadata: Metadata = { title: "Search", robots: { index: false } };
 
@@ -107,6 +108,7 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
             {t.submit}
           </button>
         </form>
+        <RecentSearches locale={locale} query={query} />
         {query ? (
           <>
             {all ? (
@@ -124,7 +126,10 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
               </nav>
             ) : null}
             {typed ? (
-              <div className="sr-typed" data-testid="typed-filters">
+              <details className="sr-typed" data-testid="typed-filters" open={Boolean(r.kind || r.track || r.surah)}>
+                <summary className="zq-eyebrow" style={{ cursor: "pointer", minHeight: 44, display: "flex", alignItems: "center" }}>
+                  {t.moreFilters}
+                </summary>
                 {Object.keys(r.kinds).length > 0 || r.kind ? (
                   <nav className="sr-facets" aria-label={t.typeFilter} data-testid="type-filter">
                     <Link className="zq-pill" href={href(query, { ...sel, kind: null })} aria-current={!r.kind || undefined}>
@@ -167,7 +172,7 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
                       ))}
                     </select>
                     <button type="submit" className="zq-btn zq-btn-secondary">
-                      {t.submit}
+                      {t.applyFilter}
                     </button>
                   </form>
                 ) : null}
@@ -176,7 +181,7 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
                     {t.clearFilters}
                   </Link>
                 ) : null}
-              </div>
+              </details>
             ) : null}
             <p className="zq-meta sr-status" role="status">
               {fill(r.total === 1 ? t.results.one : t.results.many, { n: r.total, q: query })}

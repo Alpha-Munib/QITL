@@ -4,12 +4,14 @@ import { expect, test } from "@playwright/test";
 /** Mobile interactions at 360px: bottom navigation, Explore sheet, timeline stops, chapter progress, Arabic layout. */
 test.use({ viewport: { width: 360, height: 780 } });
 
-test("bottom navigation: five labelled destinations, current page marked, hidden on desktop widths", async ({ page }) => {
+test("bottom navigation: five icon-only destinations with accessible names, current page marked, hidden on desktop widths", async ({ page }) => {
   await page.goto("/timeline");
   const nav = page.getByRole("navigation", { name: "Primary" });
   await expect(nav).toBeVisible();
-  for (const name of ["Home", "Timeline", "Quran", "Explore", "Profile"]) await expect(nav.getByRole(name === "Explore" ? "button" : "link", { name })).toBeVisible();
-  await expect(nav.getByRole("link", { name: "Timeline" })).toHaveAttribute("aria-current", "page");
+  for (const name of ["Home", "Quran", "Hadith", "Stories", "Explore"]) await expect(nav.getByRole(name === "Explore" ? "button" : "link", { name })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Stories" })).toHaveAttribute("aria-current", "page");
+  await expect(nav.getByRole("link", { name: "Quran" })).toHaveAttribute("title", "Quran");
+  expect((await nav.innerText()).trim()).toBe("");
   for (const el of await nav.locator(".qb-item").all()) {
     const b = (await el.boundingBox())!;
     expect(b.height).toBeGreaterThanOrEqual(44);

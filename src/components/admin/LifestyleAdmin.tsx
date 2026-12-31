@@ -8,7 +8,7 @@ import { useLocale } from "@/lib/i18n/useLocale";
 import { lifestyleStrings } from "@/lib/i18n/modules/lifestyle";
 import { uiStrings } from "@/lib/i18n/modules/ui";
 import { adminLifestyleStrings } from "@/lib/i18n/modules/adminLifestyle";
-import { AdminFeedback as Feedback, ServerText, errMsg, type AdminMsg } from "./feedback";
+import { AdminFeedback as Feedback, errMsg, type AdminMsg } from "./feedback";
 import { FIELD_KEYS, LIFESPAN_KINDS, LIFESPAN_MEASURES, RECORD_TYPES, requiredPathways, type EvidenceCategory, type Pathway, type RecordType } from "@/lib/lifestyle/model";
 
 /**

@@ -25,7 +25,7 @@ not legal advice.
 | Quran Foundation | translation (third-party) | PERMISSION_REQUIRED | Terms cover only "QF Content it owns" | same |
 | QuranEnc | translation, api | CONDITIONAL (no attribution yet) | Re-publish allowed: no changes, credit publisher + QuranEnc, version number, keep updated | https://quranenc.com/en/home/api/ |
 | QuranEnc | tafsir | PERMISSION_REQUIRED | Terms speak of "the translations" only | same |
-| sunnah.com | api, hadith text, translation | PERMISSION_REQUIRED | Developers page returned HTTP 403; no terms read | https://sunnah.com/developers |
+| sunnah.com | api, hadith text, translation | PERMISSION_REQUIRED (key issued; terms to record) | API key generated and emailed 2026-12-01 (`sunnah-com/api` issue #4312, closed as completed); attribution, caching, rate limits, languages and translator terms in that email still to be recorded and signed off | https://github.com/sunnah-com/api/issues/4312 |
 | Quranic Arabic Corpus | metadata (morphology 0.4) | CONDITIONAL (no attribution yet) | GNU GPL v3 + verbatim-only download terms, credit and link | https://corpus.quran.com/download/ |
 | Noto Naskh Arabic, Noto Nastaliq Urdu (self-hosted) | font | CONDITIONAL | SIL OFL 1.1: notice + licence must accompany copies; not sold alone | https://openfontlicense.org/open-font-license-official-text/ |
 | Source Serif 4, IBM Plex Sans / Sans Arabic / Mono, Amiri Quran, Amiri (next/font) | font | CONDITIONAL | OFL 1.1 as stated in `src/app/fonts.ts`; per-family licences not re-read today | same |
@@ -108,11 +108,18 @@ not legal advice.
 
 ### sunnah.com
 - **Page:** https://sunnah.com/developers returned **HTTP 403** to the fetch on 2026-10-31. The repository README
-  (https://github.com/sunnah-com/api) states no terms and points to https://sunnah.stoplight.io/docs/api/. Search results
-  (not the page itself) say keys are requested through an issue on the sunnah-com/api GitHub repository and that no
-  offline dump is available.
-- **Status:** PERMISSION_REQUIRED for the API, hadith text and translations. Hadith on QITL stay referenced only
-  ("Text unavailable — licence pending").
+  (https://github.com/sunnah-com/api) states no terms and points to https://sunnah.stoplight.io/docs/api/.
+- **Update (2026-12-18):** API access was requested for QITL in `sunnah-com/api` issue #4312. On 2026-12-01 a maintainer
+  commented "Generated an API key and sent it to your email!" and closed the issue as completed. The key itself is held
+  by the owner and is never committed; it is supplied to the server as `SUNNAH_API_KEY`.
+- **Still to confirm from that email, then record in `/admin/licences` and sign off:** (a) exact attribution wording,
+  (b) whether responses may be cached and for how long, (c) rate limits, (d) permitted languages, (e) translators'
+  licence terms for the English text, (f) whether display is limited to cited narrations or general browsing is allowed.
+- **Status:** PERMISSION_REQUIRED until those terms are recorded. The Hadith Library (`/hadith/library`) is built as a
+  live, attributed, browse-only read-through with `cache: "no-store"` and no bulk storage, and shows a
+  not-configured / licence-pending state while no key is configured. Importing into QITL's database still needs a
+  verified, licence-cleared edition through the gated importer, and evidence citations still use only the four
+  catalogued collections with individual authentic gradings by named scholars.
 
 ### Quranic Arabic Corpus
 - **Pages:** https://corpus.quran.com/license.jsp reproduces GNU GPL v3 (copyright Kais Dukes 2009–2017, maintained by
@@ -137,7 +144,7 @@ not legal advice.
    'an Abi 'Amr, but hosting/redistribution and attribution wording are not stated: read each recording page, record the
    attribution, then an admin can sign off. No Warsh audio source found.
 3. **Hadith text for Sahih al-Bukhari 4991, 4992 and Sahih Muslim 818** (the ahruf narrations): no licensed edition
-   (sunnah.com unreadable today) → shown as references only.
+   imported yet (Sunnah.com key issued 2026-12-01; terms to record, above) → shown as references only.
 4. **Transmission routes (turuq), reader and transmitter biographies, dates:** none entered; they need cited scholarly
    sources (editor-entered, reviewed).
 5. **Qira'at variant data:** none; needs two licensed editions per comparison plus reviewed explanation claims.

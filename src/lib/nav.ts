@@ -14,6 +14,7 @@ import { compareStrings } from "@/lib/i18n/modules/search";
 import { partnersT } from "@/lib/i18n/modules/partners";
 import { scienceStrings } from "@/lib/i18n/modules/science";
 import { shifaStrings } from "@/lib/i18n/modules/shifa";
+import { hadithLibraryStrings } from "@/lib/i18n/modules/hadithLibrary";
 
 export interface SiteLink {
   href: string;
@@ -41,6 +42,7 @@ export function exploreLinks(locale: string): SiteLink[] {
   const drafts = draftPreviewStrings(locale);
   const hadithStories = hadithStoryStrings(locale);
   const partners = partnersT(locale);
+  const library = hadithLibraryStrings(locale);
   return [
     { href: "/prophets", label: t.nav.prophets, note: t.exploreNotes.prophets },
     { href: "/quran", label: t.nav.quran },
@@ -50,6 +52,7 @@ export function exploreLinks(locale: string): SiteLink[] {
     { href: "/events", label: t.nav.events, note: t.exploreNotes.events },
     { href: "/creation", label: creation.label, note: creation.note },
     { href: "/hadith", label: t.nav.hadith, note: t.exploreNotes.hadith },
+    { href: "/hadith/library", label: library.libraryTitle, note: library.browseOnly },
     { href: "/atlas", label: t.nav.atlas, note: t.exploreNotes.atlas },
     { href: "/genealogy", label: t.nav.genealogy, note: t.exploreNotes.genealogy },
     { href: "/people", label: people.nav, note: people.navNote },

@@ -400,3 +400,14 @@ a.zq-iconbtn { text-decoration: none; }
 .zq-input { border-color: transparent; border-radius: 12px; background: var(--surface-sunken); box-shadow: var(--shadow-inset); }
 /* Scrolling a journey node into view must leave it below the sticky header (72px) instead of under it, or the header intercepts the tap. */
 .zq-jt-item, .zq-jt-node, .zq-jt-era, [data-node] { scroll-margin-top: 112px; }
+
+/* Accessibility text size (TextSizeSetting): reading text scales, chrome stays stable. */
+html[data-text-size="large"] .zq-prose, html[data-text-size="large"] .lead { font-size: 1.125em; line-height: 1.75; }
+html[data-text-size="large"] .zq-meta { font-size: 15.5px; line-height: 22px; }
+html[data-text-size="larger"] .zq-prose, html[data-text-size="larger"] .lead { font-size: 1.25em; line-height: 1.8; }
+html[data-text-size="larger"] .zq-meta { font-size: 17px; line-height: 24px; }
+/* Collapsed per-ayah related links: one affordance, links listed inside. */
+.qr-related { display: inline-block; }
+.qr-related > summary { cursor: pointer; list-style: none; }
+.qr-related > summary::-webkit-details-marker { display: none; }
+.qr-related-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }

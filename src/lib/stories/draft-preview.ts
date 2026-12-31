@@ -89,8 +89,9 @@ export const chapterDomId = (anchor: string): string => `chapter-${anchor}`;
 const MARKER = /\[(c\d+(?:\s*,\s*c\d+)*)\]/g;
 
 /**
- * Turns the claim markers of a draft text ([c3], [c1][c2], [c1, c2]) into links to the claim in the chapter's
- * evidence list. The text stays plain Markdown for the sanitising renderer; no HTML is produced here.
+ * Turns the claim markers of a draft text ([c3], [c1][c2], [c1, c2]) into evidence links to the claim in the
+ * chapter's evidence list. The internal claim code itself is never shown to readers: the link text is a dagger.
+ * The text stays plain Markdown for the sanitising renderer; no HTML is produced here.
  */
 export function linkClaimMarkers(md: string, chapterAnchor: string): string {
   return md
@@ -98,10 +99,31 @@ export function linkClaimMarkers(md: string, chapterAnchor: string): string {
       ids
         .split(",")
         .map((s) => s.trim())
-        .map((id) => `[${id}](#${claimDomId(chapterAnchor, id)})`)
+        .map((id) => `[†](#${claimDomId(chapterAnchor, id)})`)
         .join(" "),
     )
-    .replace(/\)(\[c\d+\]\(#claim-)/g, ") $1");
+    .replace(/\)(\[†\]\(#claim-)/g, ") $1");
+}
+
+const INTERNAL_NOTE =
+  /(translator('s)? note|hadith to add( later)?|summary being drafted|production note|internal note|^\s*(todo|fixme|note to (self|editor|translator))\b|to be (added|written|drafted) later)/i;
+
+/** Whether a line/paragraph is an internal production note that must never render publicly. */
+export function isInternalNote(text: string): boolean {
+  return INTERNAL_NOTE.test(text);
+}
+
+/**
+ * Removes internal production notes (translator notes, "hadith to add later", drafting reminders) from draft
+ * Markdown before public rendering. Legitimate uncertainty about sources is kept; only production process
+ * language is stripped, paragraph by paragraph.
+ */
+export function stripInternalNotes(md: string): string {
+  return md
+    .split(/\n{2,}/)
+    .filter((paragraph) => !isInternalNote(paragraph))
+    .join("\n\n")
+    .trim();
 }
 
 export function groupByType(stories: PreviewStory[]): Array<{ type: SubjectType; stories: PreviewStory[] }> {

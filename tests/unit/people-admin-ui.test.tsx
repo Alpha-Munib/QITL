@@ -53,7 +53,7 @@ beforeEach(() => {
 
 describe("list", () => {
   test("shows status, kind, group, linked item and claim count, and the rules", async () => {
-    fakeApi((u) => ({
+    fakeApi(() => ({
       body: { items: [person(1, { encyclopedia_kind: "ruler", status: "in_review", subject: { slug: "s", title: "Fixture item", track: "people" }, claims: [{ count: 3 }] }), person(2)] },
     }));
     render(<PeopleAdmin scope="person" canEdit canReview={false} t={t} />);

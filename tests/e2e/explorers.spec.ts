@@ -202,10 +202,14 @@ test("admin at 360px: collapsible editorial menu, tables as cards, 44px controls
   // The real /admin page at 360px (not configured here) passes axe and does not scroll sideways.
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   expect(await axe(page)).toEqual([]);
-  const css = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).map((l) => l.href));
-  expect(css.length).toBeGreaterThan(0);
+  // Next inlines CSS (experimental.inlineCss), so collect <style> contents as well as any stylesheet links.
+  const css = await page.evaluate(() => ({
+    links: Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).map((l) => l.href),
+    inline: Array.from(document.querySelectorAll("style")).map((s) => s.textContent ?? "").filter(Boolean),
+  }));
+  expect(css.links.length + css.inline.length).toBeGreaterThan(0);
   const body = fs.readFileSync("tests/e2e/fixtures/admin-360.html", "utf8");
-  await page.setContent(`<!doctype html><html lang="en" dir="ltr"><head><title>Admin layout at 360px</title><meta name="viewport" content="width=device-width, initial-scale=1">${css.map((h) => `<link rel="stylesheet" href="${h}">`).join("")}</head><body>${body}</body></html>`, { waitUntil: "load" });
+  await page.setContent(`<!doctype html><html lang="en" dir="ltr"><head><title>Admin layout at 360px</title><meta name="viewport" content="width=device-width, initial-scale=1">${css.links.map((h) => `<link rel="stylesheet" href="${h}">`).join("")}${css.inline.map((s) => `<style>${s}</style>`).join("")}</head><body>${body}</body></html>`, { waitUntil: "load" });
 
   // Editorial menu: a closed disclosure naming the current page; opening it shows 44px links.
   const menu = page.locator(".zq-admin-nav details");

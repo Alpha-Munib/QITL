@@ -65,7 +65,7 @@ test("one light theme: a stored dark choice or a dark system preference never ch
   });
   await page.goto("/prophets");
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe("light");
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(239, 242, 249)");
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(247, 243, 234)");
 });
 
 test("CSP: API responses carry the no-script policy and no page nonce", async ({ request }) => {

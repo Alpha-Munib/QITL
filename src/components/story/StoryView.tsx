@@ -10,7 +10,7 @@ import { AnimationPlayer } from "./AnimationPlayer";
 import { QuizBlock } from "./QuizBlock";
 import { LanguageNote } from "@/components/i18n/LanguageNote";
 import type { Audience, Ref, Section, Story } from "@/lib/data/story-types";
-import { AUDIENCES, FACT_KEYS, STEP_ROLES, refLabel } from "@/lib/data/story-types";
+import { FACT_KEYS, STEP_ROLES, refLabel } from "@/lib/data/story-types";
 import { englishContent } from "@/lib/i18n/locales";
 import { storyStrings } from "@/lib/i18n/modules/story";
 import { storyChaptersStrings } from "@/lib/i18n/modules/storyChapters";

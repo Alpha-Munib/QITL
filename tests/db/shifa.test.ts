@@ -10,7 +10,7 @@ const FIXTURE = "[TEST FIXTURE — placeholder, not Quran or hadith text]";
 const LIMITS = "[fixture] limits: small study, one species, conflicts declared";
 
 let db: Db;
-let editor: string, editor2: string, scholar: string, scientist: string, both: string, alice: string, admin: string;
+let editor: string, editor2: string, scholar: string, scientist: string, both: string, alice: string;
 let quranClaim: string, bukhariClaim: string, tirmidhiHasanClaim: string, tirmidhiSahihClaim: string, scholarClaim: string, draftClaim: string;
 
 async function claim(evidence: "quran" | "hadith" | "scholar", ref: { quran?: boolean; hadith?: string; grading?: string; tafsir?: string }, approve = true): Promise<string> {
@@ -66,7 +66,7 @@ beforeAll(async () => {
   scientist = await db.createUser("scientist@test.local", ["science_reviewer"]);
   both = await db.createUser("both@test.local", ["editor", "scholarly_reviewer", "science_reviewer"]);
   alice = await db.createUser("alice@test.local");
-  admin = await db.createUser("admin@test.local", ["admin"]);
+  await db.createUser("admin@test.local", ["admin"]);
   const [{ id: sourceId }] = (await db.admin<{ id: string }>("insert into public.sources (type, work, rights_status) values ('quran_text', 'Test source', 'cleared') returning id")) as [{ id: string }];
   const [{ id: tafsirId }] = (await db.admin<{ id: string }>("insert into public.sources (type, work, rights_status) values ('tafsir', 'Fixture tafsir', 'cleared') returning id")) as [{ id: string }];
   const [{ id: versionId }] = (await db.admin<{ id: string }>(

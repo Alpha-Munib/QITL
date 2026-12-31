@@ -113,9 +113,10 @@ describe("the Complete Timeline view", () => {
     expect(screen.queryAllByTestId("tl-card")).toHaveLength(0);
   });
 
-  test("not connected: says so and shows no counts", () => {
+  test("not ready: plain visitor copy and no counts", () => {
     render(<CompleteTimeline locale="en" items={null} counts={null} selected={[...TRACK_IDS]} />);
-    expect(screen.getByTestId("empty-state")).toHaveTextContent("not connected");
+    expect(screen.getByTestId("empty-state")).toHaveTextContent("coming soon");
+    expect(screen.getByTestId("empty-state")).not.toHaveTextContent(/database|deployment|not connected/i);
     expect(screen.queryByTestId("under-review-count")).toBeNull();
   });
 
@@ -164,15 +165,15 @@ describe("the Complete Timeline view", () => {
 
   test("the view switch marks the current view", () => {
     const { rerender } = render(<ViewSwitch locale="en" view="journey" />);
-    expect(screen.getByRole("link", { name: "The Journey (guided)" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "The Complete Timeline" })).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("link", { name: "Stories in order" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "All events" })).not.toHaveAttribute("aria-current");
     rerender(<ViewSwitch locale="en" view="complete" />);
-    expect(screen.getByRole("link", { name: "The Complete Timeline" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "The Complete Timeline" })).toHaveAttribute("href", "/timeline?view=complete");
+    expect(screen.getByRole("link", { name: "All events" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "All events" })).toHaveAttribute("href", "/timeline?view=complete");
   });
 
   test("Arabic and Urdu render, flagged as draft translations, with the English text for anything not yet translated", () => {
-    expect(timelineStrings("ar").view.complete).toBe("الخط الزمني الكامل");
+    expect(timelineStrings("ar").view.complete).toBe("كل الأحداث");
     expect(timelineStrings("ur").tracks.parables.name).toBe("امثال");
     expect(timelineStrings("ar").lanes.not_established.note).toBe(timeline.en.lanes.not_established.note);
     render(<CompleteTimeline locale="ar" items={[]} counts={null} selected={[...TRACK_IDS]} />);

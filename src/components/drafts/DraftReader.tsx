@@ -10,7 +10,7 @@ import { draftPreviewStrings } from "@/lib/i18n/modules/draftPreview";
 import { storyChaptersStrings } from "@/lib/i18n/modules/storyChapters";
 import { useLocale } from "@/lib/i18n/useLocale";
 import { quranHref } from "@/lib/refs";
-import { chapterDomId, claimDomId, linkClaimMarkers, rangeAyat, rangeLabel, type PreviewChapter } from "@/lib/stories/draft-preview";
+import { chapterDomId, claimDomId, isInternalNote, linkClaimMarkers, rangeAyat, rangeLabel, stripInternalNotes, type PreviewChapter } from "@/lib/stories/draft-preview";
 import { MODE_PARAM, READER_MODES, modeContent, parseMode, type ReaderMode } from "@/lib/stories/modes";
 
 /** Ranges of up to this many ayat start open; longer ones start closed (the link and the count are always shown). */
@@ -212,7 +212,7 @@ export function DraftReader({ chapters, quran, uncertainties, initialMode }: { c
               {content.state === "text" ? (
                 <div className="zq-prose type-reading sc-text dp-text" {...en} data-state="text">
                   {content.parts.map((p, k) => (
-                    <Markdown key={k} source={linkClaimMarkers(p, c.anchor)} />
+                    <Markdown key={k} source={linkClaimMarkers(stripInternalNotes(p), c.anchor)} />
                   ))}
                 </div>
               ) : (
@@ -226,7 +226,7 @@ export function DraftReader({ chapters, quran, uncertainties, initialMode }: { c
                 <aside className="sc-unknowns" aria-label={t.unknowns}>
                   <h3>{t.unknowns}</h3>
                   <div {...en}>
-                    <Markdown source={c.unknowns_md} />
+                    <Markdown source={stripInternalNotes(c.unknowns_md)} />
                   </div>
                 </aside>
               ) : null}
@@ -240,10 +240,7 @@ export function DraftReader({ chapters, quran, uncertainties, initialMode }: { c
                   {c.claims.map((cl) => (
                     <li key={cl.id} id={claimDomId(c.anchor, cl.id)} tabIndex={-1} className="pp-card dp-claim" data-claim={cl.id}>
                       <p {...en}>
-                        <span className="dp-claim-id" dir="ltr">
-                          {cl.id}
-                        </span>{" "}
-                        {cl.statement_en}
+                        {stripInternalNotes(cl.statement_en)}
                       </p>
                       <div className="qs-refs">
                         {cl.verses.map((r) => {
@@ -268,9 +265,9 @@ export function DraftReader({ chapters, quran, uncertainties, initialMode }: { c
             {t.uncertainties}
           </h2>
           <p>{t.uncertaintiesIntro}</p>
-          {uncertainties.length ? (
+          {uncertainties.filter((u) => !isInternalNote(u)).length ? (
             <ul className="sc-unknown-list" {...en}>
-              {uncertainties.map((u, i) => (
+              {uncertainties.filter((u) => !isInternalNote(u)).map((u, i) => (
                 <li key={i}>{u}</li>
               ))}
             </ul>

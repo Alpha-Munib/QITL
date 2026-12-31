@@ -122,7 +122,6 @@ const riwayahOpts: Opt[] = RIWAYAH_IDS.map((r) => ({ value: r, label: riwayahLab
 export function QiraatAdmin({ canEdit, canReview }: { canEdit: boolean; canReview: boolean }) {
   const locale = useLocale();
   const t = useMemo(() => adminQiraatStrings(locale), [locale]);
-  const failed = (m: string) => (locale === "en" ? m : `${t.failedPrefix} ${m}`);
   const [d, setD] = useState<Data | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);

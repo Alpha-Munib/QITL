@@ -9,6 +9,7 @@ import { guidanceT } from "./modules/guidance";
 import { encyclopediaStrings } from "./modules/encyclopedia";
 import { hadithStoryStrings } from "./modules/hadithStories";
 import { hadithStrings } from "./modules/hadith";
+import { hadithLibraryStrings } from "./modules/hadithLibrary";
 import { homeStrings, journeyStrings } from "./modules/home";
 import { interpretationT } from "./modules/interpretation";
 import { lifestyleStrings } from "./modules/lifestyle";
@@ -73,6 +74,7 @@ export const STRING_FILES: Array<{ module: string; file: string; get: (locale: s
   { module: "atlas", file: "modules/atlas.ts (atlas)", get: atlasStrings },
   { module: "genealogy", file: "modules/atlas.ts (genealogy)", get: genealogyStrings },
   { module: "hadith", file: "modules/hadith.ts", get: hadithStrings },
+  { module: "hadith-library", file: "modules/hadithLibrary.ts", get: hadithLibraryStrings },
   { module: "quran", file: "modules/reader.ts", get: (l) => ({ reader: readerStrings(l), page: quranPageStrings(l), nav: quranReaderStrings(l) }) },
   { module: "search", file: "modules/search.ts (search)", get: searchStrings },
   { module: "learn", file: "modules/search.ts (learn)", get: learnStrings },

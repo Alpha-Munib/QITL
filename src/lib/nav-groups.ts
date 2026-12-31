@@ -9,6 +9,7 @@ const GROUP_OF: Record<string, NavGroupId> = {
   "/quran": "quran",
   "/qiraat": "quran",
   "/hadith": "quran",
+  "/hadith/library": "quran",
   "/learn": "quran",
   "/compare": "quran",
   "/prophets": "stories",
