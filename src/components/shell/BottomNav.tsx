@@ -27,7 +27,7 @@ export interface ExploreItem {
 }
 
 const I = ({ children }: { children: ReactNode }) => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width={22} height={22} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width={24} height={24} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
     {children}
   </svg>
 );
@@ -69,7 +69,7 @@ const ICONS = {
 
 /**
  * Mobile and tablet navigation (below 1024px): Home plus the first doors (Qur'an, Hadith, Stories & Timeline) and
- * Explore for everything else, with visible labels, fixed to the bottom and padded
+ * Explore for everything else, icon-only with accessible labels (aria-label + title), fixed to the bottom and padded
  * for the device's safe area. The page reserves the same height (body padding in pages.css) so nothing is hidden.
  * Explore opens a bottom sheet (a modal dialog: focus moves in, Esc and the backdrop close it, focus returns).
  */
@@ -126,14 +126,12 @@ export function BottomNav({ labels, explore, locale, langLabels }: { labels: Bot
     <>
       <nav className="qb-nav" data-bottom-nav aria-label={uiStrings(locale).shell.primary}>
         {items.map((it) => (
-          <Link key={it.key} href={it.href} className="qb-item" aria-current={it.active ? "page" : undefined}>
+          <Link key={it.key} href={it.href} className="qb-item" aria-label={it.label} title={it.label} aria-current={it.active ? "page" : undefined}>
             {ICONS[it.key]}
-            <span>{it.label}</span>
           </Link>
         ))}
-        <button ref={btn} type="button" className="qb-item" aria-haspopup="dialog" aria-expanded={open} data-active={exploreActive || open || undefined} onClick={() => setOpen(true)}>
+        <button ref={btn} type="button" className="qb-item" aria-label={labels.explore} title={labels.explore} aria-haspopup="dialog" aria-expanded={open} data-active={exploreActive || open || undefined} onClick={() => setOpen(true)}>
           {ICONS.explore}
-          <span>{labels.explore}</span>
         </button>
       </nav>
       {open ? (

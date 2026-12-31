@@ -98,5 +98,8 @@ describe("five doors and bottom navigation", () => {
     expect(screen.getByRole("button", { name: "Explore" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Hadith" })).toHaveAttribute("aria-current", "page");
     expect(nav.querySelectorAll(".qb-item")).toHaveLength(5);
+    expect(nav.textContent?.trim()).toBe("");
+    expect(screen.getByRole("link", { name: "Quran" })).toHaveAttribute("title", "Quran");
+    expect(screen.getByRole("button", { name: "Explore" })).toHaveAttribute("title", "Explore");
   });
 });
